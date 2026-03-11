@@ -1,0 +1,397 @@
+:root {
+    --brown-dark: #5D4037;
+    --brown-primary: #8D6E63;
+    --beige-light: #F5F5DC;
+    --orange-vibrant: #FF8C00;
+    --orange-soft: #FFB74D;
+    --text-dark: #3E2723;
+    --bg-main: #FFFBF2;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+/* Background Particles Container */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    opacity: 0.4;
+    /* Increased from 0.2 */
+    pointer-events: none;
+    transition: transform 0.2s linear;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar Styles */
+nav {
+    background-color: var(--brown-dark);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--orange-soft);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: var(--beige-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    color: var(--orange-vibrant);
+}
+
+/* Dropdown Logic */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--brown-primary);
+    min-width: 180px;
+    display: flex;
+    /* Changed from none to flex */
+    opacity: 0;
+    /* Added */
+    visibility: hidden;
+    /* Added */
+    flex-direction: column;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: fadeIn 0.3s ease;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    /* Added delay when hiding */
+}
+
+.nav-links li:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s linear 0s;
+    /* Instant show */
+}
+
+.dropdown a {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+}
+
+.dropdown a:last-child {
+    border-bottom: none;
+}
+
+.dropdown a:hover {
+    background-color: var(--brown-dark);
+}
+
+/* Layout Sections */
+section {
+    padding: 4rem 10%;
+    min-height: 80vh;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hero Image Enhancement */
+.hero-banner {
+    width: 100%;
+    height: 450px;
+    position: relative;
+    background: url('https://png.pngtree.com/thumb_back/fw800/background/20230527/pngtree-brown-and-white-pitbull-type-dog-sits-on-a-green-meadow-image_2689223.jpg') no-repeat center center/cover;
+    border-radius: 0 0 50px 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 3rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease;
+}
+
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+    backdrop-filter: blur(1px);
+}
+
+.hero-banner:hover {
+    transform: scale(1.02);
+}
+
+.hero-banner-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 600px;
+}
+
+/* Services Enhancement */
+.card-image-box {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-image-box img {
+    transform: scale(1.1);
+}
+
+/* Home Page */
+#home {
+    text-align: center;
+    background: linear-gradient(135deg, var(--beige-light) 0%, #fff 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 0;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.hero-desc {
+    font-size: 1.4rem;
+    max-width: 800px;
+    color: var(--brown-primary);
+    line-height: 1.8;
+}
+
+/* Cards and Lists */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(93, 64, 55, 0.05);
+    border: 1px solid var(--glass-border);
+    border-right: 6px solid var(--orange-vibrant);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(93, 64, 55, 0.12);
+}
+
+.card h3 {
+    color: var(--brown-dark);
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+
+.card ul {
+    list-style: none;
+}
+
+.card ul li {
+    padding: 0.5rem 0;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+}
+
+.card ul li::before {
+    content: "🐾";
+    margin-left: 10px;
+}
+
+/* Contact Section */
+.contact-content {
+    background: var(--glass-bg);
+    padding: 3rem;
+    border-radius: 30px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+}
+
+.btn-insta {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    margin: 2rem 0;
+    transition: transform 0.3s ease;
+}
+
+.btn-insta:hover {
+    transform: scale(1.05);
+}
+
+.numbers {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--brown-dark);
+    margin: 1rem 0;
+}
+
+.rating-box {
+    margin: 2rem 0;
+}
+
+.stars {
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.stars span.active {
+    color: #FFD700;
+}
+
+textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 15px;
+    border: 2px solid var(--beige-light);
+    margin-top: 1rem;
+    resize: none;
+    font-size: 1rem;
+}
+
+.submit-btn {
+    background-color: var(--orange-vibrant);
+    color: white;
+    border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 1rem;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: var(--brown-dark);
+}
+
+/* Responsive Mobile Nav */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+}

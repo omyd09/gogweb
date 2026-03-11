@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق الكلاب الفاخر - اتصل بنا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">فندق الكلاب</a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li>
+                <a href="#">الحزم</a>
+                <div class="dropdown">
+                    <a href="premium.html">حزم مميزة</a>
+                    <a href="classic.html">حزم كلاسيكية</a>
+                    <a href="daily.html">حزم يومية</a>
+                </div>
+            </li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-content">
+            <h2 style="color: var(--brown-dark);">تواصل معنا</h2>
+            <div class="numbers">
+                <p>خدمة العملاء: (00) 962-1234567</p>
+                <p>الحجوزات: (00) 962-7654321</p>
+            </div>
+
+            <a href="https://www.instagram.com/omar_yazan.09/?hl=en#" target="_blank" class="btn-insta">
+                تابعنا على إنستغرام
+            </a>
+
+            <div class="rating-box">
+                <p style="font-weight: 700; margin-bottom: 0.5rem;">تقييمك للموقع:</p>
+                <div class="stars" id="star-rating">
+                    <span onclick="rate(1)">★</span>
+                    <span onclick="rate(2)">★</span>
+                    <span onclick="rate(3)">★</span>
+                    <span onclick="rate(4)">★</span>
+                    <span onclick="rate(5)">★</span>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <p style="font-weight: 700;">اقتراحات المستخدمين:</p>
+                <textarea rows="4" placeholder="اكتب اقتراحك هنا..."></textarea>
+                <button class="submit-btn" onclick="alert('شكراً لاقتراحك!')">إرسال التقييم</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
